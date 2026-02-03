@@ -1,0 +1,115 @@
+﻿<Window x:Class="futoverseny.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:futoverseny"
+        mc:Ignorable="d"
+        Title="Futóverseny" Height="450" Width="800"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Menu>
+            <MenuItem Header="_Fájl">
+                <MenuItem x:Name="miOpen"
+                          Header="Megnyitás"
+                          Click="miOpen_Click"
+                          InputGestureText="Ctrl+O"/>
+                <MenuItem x:Name="miSave"
+                          Header="Mentés"
+                          Click="btnMentes_Click"
+                          InputGestureText="Ctrl+S"/>
+                <Separator/>
+            </MenuItem>
+            <MenuItem Header="_Eredménylista"
+                      x:Name="miEredmenylista"
+                      Click="miEredmenylista_Click"/>
+        </Menu>
+
+        <Label Content="Maratoni futóverseny"
+               Grid.Column="1"
+               Grid.ColumnSpan="2"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               FontSize="40"
+               Foreground="DarkRed"
+               FontWeight="Bold"
+               BorderBrush="DarkRed"
+               BorderThickness="2"/>
+        <StackPanel Grid.Row="1">
+            <Label Content="RÉSZTVEVŐK"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Padding="30"/>
+            <ListBox x:Name="lbResztvevok"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Width="150"
+                     Height="200"
+                     Margin="30, 0, 0, 0"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="1"
+                    VerticalAlignment="Top">
+            <Label Content="Rajtszám"
+                   Margin="0, 90, 0, 20"
+                   HorizontalAlignment="Left"/>
+            <Label Content="ország"
+                   Margin="0, 0, 0, 20"/>
+            <Label Content="időeredmény"
+                   Margin="0, 0, 0, 20"/>
+            <Label Content="életkor"
+                   Margin="0, 0, 0, 20"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="2" VerticalAlignment="Top">
+            <TextBox x:Name="tbRajtszam"
+                     Width="200"
+                     Margin="0, 90, 0, 20"
+                     HorizontalAlignment="Left"
+                     IsReadOnly="True"/>
+            <TextBox x:Name="tbOrszag"
+                     Width="200"
+                     Margin="0, 15, 0, 20"
+                     HorizontalAlignment="Left"
+                     IsReadOnly="True"/>
+            <TextBox x:Name="tbIdoeredmeny"
+                     Width="200"
+                     Margin="0, 10, 0, 20"
+                     HorizontalAlignment="Left"
+                     IsReadOnly="True"/>
+            <TextBox x:Name="tbEletkor"
+                     Width="200"
+                     Margin="0, 0, 0, 20"
+                     HorizontalAlignment="Left"
+                     IsReadOnly="True"/>
+        </StackPanel>
+        <Button x:Name="btnAdatbe"
+                    Content="adatBe"
+                    Width="150"
+                    Height="20"
+                    Margin="30, 0, 0, 0"
+                    Grid.Row="2" 
+                    Grid.Column="0" 
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Top"
+                    Click="btnAdatbe_Click"/>
+        <Button x:Name="btnBezar"
+                Content="bezár"
+                Width="200"
+                Height="20"
+                Margin="0, 0, 0, 0"
+                Grid.Row="2" 
+                Grid.Column="2" 
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top"
+                Click="btnBezar_Click"/>
+    </Grid>
+</Window>
